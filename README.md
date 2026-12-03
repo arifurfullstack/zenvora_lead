@@ -19,7 +19,7 @@ npm run dev
 
 Set the following runtime environment variables in Dokploy for the container:
 
-- `VITE_SUPABASE_URL` — `http://zenvora-supabase-ef076a-72-62-81-204.sslip.io` (or custom HTTPS domain once TLS is enabled)
+- `VITE_SUPABASE_URL` — `https://zenvora-supabase-7ac4d0-2-25-150-87.sslip.io` (enable Let's Encrypt TLS in Dokploy)
 - `VITE_SUPABASE_PUBLISHABLE_KEY` — Public `ANON_KEY` for `zenvora-supabase`
 - `VITE_SUPABASE_PROJECT_ID` — `zenvora-supabase`
 - `BRIDGE_BASE_URL` / `STOREFRONT_URL` — Public HTTPS origin for Zenvora Digital
