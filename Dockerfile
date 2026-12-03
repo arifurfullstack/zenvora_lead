@@ -4,7 +4,7 @@ FROM node:20-alpine AS build
 WORKDIR /app
 
 # Accept Vite environment variables as build arguments with defaults
-ARG VITE_SUPABASE_URL=http://zenvora-supabase-ef076a-72-62-81-204.sslip.io
+ARG VITE_SUPABASE_URL=https://zenvora-supabase-ef076a-72-62-81-204.sslip.io
 ARG VITE_SUPABASE_PUBLISHABLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE3OTYyNzk3NTYsImV4cCI6MTg5MzQ1NjAwMCwicm9sZSI6ImFub24iLCJpc3MiOiJzdXBhYmFzZSJ9.efbP-5eOHnusXg-zEIcd4aovE8kUvH39zt7sd5mn-aY
 ARG VITE_SUPABASE_PROJECT_ID=zenvora-supabase
 
