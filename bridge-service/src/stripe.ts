@@ -26,7 +26,7 @@ function resolveStripeKeyForMode(mode?: 'test' | 'live'): string {
 export function getStripeClient(mode?: 'test' | 'live'): Stripe {
   const secretKey = resolveStripeKeyForMode(mode)
   if (!secretKey) {
-    throw new Error('Stripe Secret Key is not configured for Zendora Digital Bridge.')
+    throw new Error('Stripe Secret Key is not configured for Zenvora Digital Bridge.')
   }
 
   let client = stripeClients.get(secretKey)

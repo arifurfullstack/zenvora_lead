@@ -27,7 +27,7 @@ app.get('/health', (_req, res) => {
 
 app.get('/', (_req, res) => {
   res.status(200).json({
-    service: 'Zendora Digital Bridge Microservice',
+    service: 'Zenvora Digital Bridge Microservice',
     status: 'running',
     bridgeProfile: config.bridgeProfile,
     endpoints: [
@@ -77,7 +77,7 @@ app.get('/return', returnHandler)
 
 // Error handling
 app.use((err: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
-  console.error('[Zendora Digital Bridge Error]:', err)
+  console.error('[Zenvora Digital Bridge Error]:', err)
   res.status(err.status || 500).json({
     error: err.message || 'Internal Server Error',
   })
@@ -85,7 +85,7 @@ app.use((err: any, _req: express.Request, res: express.Response, _next: express.
 
 app.listen(config.port, () => {
   console.log(`=======================================================`)
-  console.log(` 🚀 Zendora Digital Bridge Service running on port ${config.port}`)
+  console.log(` 🚀 Zenvora Digital Bridge Service running on port ${config.port}`)
   console.log(` 🔗 Bridge Profile: ${config.bridgeProfile} (Stripe Account #3)`)
   console.log(` 🌐 Gateway Target: ${config.pgxGatewayUrl}`)
   console.log(` 🛡️  Health check: http://localhost:${config.port}/health`)

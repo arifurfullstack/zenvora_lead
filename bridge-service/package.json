@@ -1,7 +1,7 @@
 {
   "name": "zenvora-digital-bridge-service",
   "version": "1.0.0",
-  "description": "PGX Gateway Bridge Microservice for Zendora Digital (zenvoradigital.shop)",
+  "description": "PGX Gateway Bridge Microservice for Zenvora Digital (zenvoradigital.shop)",
   "main": "dist/server.js",
   "type": "module",
   "scripts": {

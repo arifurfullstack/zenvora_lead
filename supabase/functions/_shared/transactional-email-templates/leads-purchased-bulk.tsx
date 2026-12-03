@@ -52,9 +52,9 @@ const LeadsPurchasedBulkEmail = ({
         <Container style={container}>
           <Section style={header}>
             {logo_url ? (
-              <Img src={logo_url} alt="PGX Leads" width="140" style={logo} />
+              <Img src={logo_url} alt="Zenvora Digital" width="140" style={logo} />
             ) : (
-              <Heading style={brand}>PGX Leads</Heading>
+              <Heading style={brand}>Zenvora Digital</Heading>
             )}
           </Section>
 
@@ -125,7 +125,7 @@ const LeadsPurchasedBulkEmail = ({
             <Text style={footer}>
               Contact these leads promptly for the best conversion rate. Good luck!
             </Text>
-            <Text style={footerSmall}>— The PGX Leads Team</Text>
+            <Text style={footerSmall}>— The Zenvora Digital Team</Text>
           </Section>
         </Container>
       </Body>

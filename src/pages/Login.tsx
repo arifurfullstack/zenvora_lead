@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { usePlatformSettings } from "@/hooks/usePlatformSettings";
-import fallbackLogo from "@/assets/pgx-logo.jpg";
+import fallbackLogo from "@/assets/zenvora-logo.jpg";
 
 /* ── Fallback rows if DB fetch fails ── */
 const fallbackLeads = [
@@ -191,7 +191,7 @@ const Login = () => {
 
           <img
             src={logoSrc}
-            alt={settings?.theme_website_name || "Zendora Digital"}
+            alt={settings?.theme_website_name || "Zenvora Digital"}
             className="w-66 h-66 lg:w-84 lg:h-84 object-contain drop-shadow-[0_0_50px_rgba(139,92,246,0.35)] mb-4"
           />
 

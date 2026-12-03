@@ -36,7 +36,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { usePlatformSettings } from "@/hooks/usePlatformSettings";
-import fallbackLogo from "@/assets/pgx-logo.jpg";
+import fallbackLogo from "@/assets/zenvora-logo.jpg";
 
 const mainItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
@@ -65,7 +65,7 @@ export function AppSidebar({ walletBalance = 0, onLogout }: AppSidebarProps) {
   const location = useLocation();
   const { data: settings } = usePlatformSettings();
   const logoSrc = settings?.theme_logo_url || fallbackLogo;
-  const siteName = settings?.theme_website_name || "Zendora Digital";
+  const siteName = settings?.theme_website_name || "Zenvora Digital";
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {

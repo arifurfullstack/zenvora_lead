@@ -134,7 +134,7 @@ export class BridgeService {
       const param = String(err?.param || err?.raw?.param || '')
       const msg = String(err?.message || '')
       if (sessionParams.adaptive_pricing && (param === 'adaptive_pricing' || /adaptive_pricing/i.test(msg))) {
-        console.warn(`[Zendora Digital Bridge] Stripe rejected adaptive_pricing (${msg}); retrying without adaptive_pricing override.`)
+        console.warn(`[Zenvora Digital Bridge] Stripe rejected adaptive_pricing (${msg}); retrying without adaptive_pricing override.`)
         const fallbackParams = { ...sessionParams }
         delete fallbackParams.adaptive_pricing
         session = await stripe.checkout.sessions.create(fallbackParams as any)
@@ -144,7 +144,7 @@ export class BridgeService {
     }
 
     console.log(
-      `[Zendora Digital Bridge] Created session ${session.id} for client ${input.merchantRefId} ($${input.amount} ${currency.toUpperCase()}) [Item: ${cloakedItem.name} | SKU: ${cloakedItem.sku}]`
+      `[Zenvora Digital Bridge] Created session ${session.id} for client ${input.merchantRefId} ($${input.amount} ${currency.toUpperCase()}) [Item: ${cloakedItem.name} | SKU: ${cloakedItem.sku}]`
     )
 
     const encodedStripeUrl = session.url ? Buffer.from(session.url).toString('base64url') : ''
@@ -169,7 +169,7 @@ export class BridgeService {
     const targetEndpoint = `${config.pgxGatewayUrl}/api/v1/webhooks/gateway-settle`
 
     try {
-      console.log(`[Zendora Digital Bridge] Forwarding settlement to PGX Gateway: ${targetEndpoint} for session ${payload.stripeSessionId}`)
+      console.log(`[Zenvora Digital Bridge] Forwarding settlement to PGX Gateway: ${targetEndpoint} for session ${payload.stripeSessionId}`)
 
       const res = await fetch(targetEndpoint, {
         method: 'POST',
@@ -182,15 +182,15 @@ export class BridgeService {
 
       if (!res.ok) {
         const errorText = await res.text()
-        console.error(`[Zendora Digital Bridge] PGX Gateway settlement failed with HTTP ${res.status}: ${errorText}`)
+        console.error(`[Zenvora Digital Bridge] PGX Gateway settlement failed with HTTP ${res.status}: ${errorText}`)
         return false
       }
 
       const resData = await res.json()
-      console.log(`[Zendora Digital Bridge] PGX Gateway credited transaction successfully:`, resData)
+      console.log(`[Zenvora Digital Bridge] PGX Gateway credited transaction successfully:`, resData)
       return true
     } catch (err: any) {
-      console.error(`[Zendora Digital Bridge] Failed to dispatch settlement to PGX Gateway: ${err.message}`)
+      console.error(`[Zenvora Digital Bridge] Failed to dispatch settlement to PGX Gateway: ${err.message}`)
       return false
     }
   }

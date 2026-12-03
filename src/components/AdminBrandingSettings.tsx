@@ -359,7 +359,7 @@ const AdminBrandingSettings = ({
                   theme_website_name: e.target.value,
                 }))
               }
-              placeholder="Zendora Digital"
+              placeholder="Zenvora Digital"
               className="bg-card border-border"
               maxLength={60}
             />
@@ -433,7 +433,7 @@ const AdminBrandingSettings = ({
           )}
           <div className="p-3 space-y-1">
             <p className="text-sm font-semibold text-foreground truncate">
-              {settingsForm.theme_website_name || "Zendora Digital"}
+              {settingsForm.theme_website_name || "Zenvora Digital"}
             </p>
             <p className="text-xs text-muted-foreground line-clamp-2">
               {settingsForm.theme_meta_description || "Your platform description"}
@@ -457,8 +457,8 @@ const AdminBrandingSettings = ({
             )}
             <span className="text-sm text-muted-foreground font-mono truncate">
               {settingsForm.theme_tagline
-                ? `${settingsForm.theme_website_name || "Zendora Digital"} — ${settingsForm.theme_tagline}`
-                : settingsForm.theme_website_name || "Zendora Digital"}
+                ? `${settingsForm.theme_website_name || "Zenvora Digital"} — ${settingsForm.theme_tagline}`
+                : settingsForm.theme_website_name || "Zenvora Digital"}
             </span>
           </div>
           <div className="flex items-center gap-3 mt-2">
@@ -470,7 +470,7 @@ const AdminBrandingSettings = ({
               />
             )}
             <span className="text-lg font-bold text-foreground">
-              {settingsForm.theme_website_name || "Zendora Digital"}
+              {settingsForm.theme_website_name || "Zenvora Digital"}
             </span>
           </div>
         </div>

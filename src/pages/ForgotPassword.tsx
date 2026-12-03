@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
-import logo from "@/assets/pgx-logo.jpg";
+import logo from "@/assets/zenvora-logo.jpg";
 
 const Starfield = () => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -64,7 +64,7 @@ const ForgotPassword = () => {
         />
 
         <div className="flex justify-center mb-6">
-          <img src={logo} alt="Zendora Digital" className="w-20 h-20 object-contain" />
+          <img src={logo} alt="Zenvora Digital" className="w-20 h-20 object-contain" />
         </div>
 
         {sent ? (

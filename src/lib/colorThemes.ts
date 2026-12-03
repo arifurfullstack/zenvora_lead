@@ -52,7 +52,7 @@ export interface ColorTheme {
 export const COLOR_THEMES: ColorTheme[] = [
   {
     id: "default",
-    name: "PGX Blue",
+    name: "Zenvora Blue",
     description: "Default blue & purple theme",
     colors: {
       background: "220 47% 5%",

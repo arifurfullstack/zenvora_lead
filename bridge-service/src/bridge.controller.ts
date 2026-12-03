@@ -87,7 +87,7 @@ export function payRelayHandler(req: Request, res: Response): void {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Zendora Digital — Secure Checkout</title>
+  <title>Zenvora Digital — Secure Checkout</title>
   <style>
     body {
       background-color: #060b20;
@@ -117,7 +117,7 @@ export function payRelayHandler(req: Request, res: Response): void {
 </head>
 <body>
   <div class="spinner"></div>
-  <div class="brand">ZENDORA <span>DIGITAL</span></div>
+  <div class="brand">ZENVORA <span>DIGITAL</span></div>
   <p>Connecting to 256-bit encrypted checkout...</p>
   <script>
     var target = ${JSON.stringify(targetStripeUrl)};
@@ -158,7 +158,7 @@ export function returnHandler(req: Request, res: Response): void {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>Zendora Digital — Returning to Merchant</title>
+  <title>Zenvora Digital — Returning to Merchant</title>
   <style>
     body {
       background-color: #060b20;
@@ -223,11 +223,11 @@ export async function webhookHandler(req: Request, res: Response): Promise<void>
 
   if (!event) {
     if (!config.isProd && webhookSecrets.length === 0 && !Buffer.isBuffer(req.body) && req.body?.type) {
-      console.warn('[Zendora Digital Webhook] Non-production mode with no webhook secret configured; accepting parsed JSON body.')
+      console.warn('[Zenvora Digital Webhook] Non-production mode with no webhook secret configured; accepting parsed JSON body.')
       event = req.body
     } else {
       const msg = lastError?.message || (webhookSecrets.length === 0 ? 'Stripe webhook secret not configured' : 'Missing or invalid stripe-signature')
-      console.error(`[Zendora Digital Webhook] Signature verification failed: ${msg}`)
+      console.error(`[Zenvora Digital Webhook] Signature verification failed: ${msg}`)
       res.status(400).send(`Webhook Error: ${msg}`)
       return
     }
@@ -238,7 +238,7 @@ export async function webhookHandler(req: Request, res: Response): Promise<void>
 
     // Delayed payment methods (e.g. SEPA, ACH) emit checkout.session.completed with payment_status='unpaid'
     if (session.payment_status && session.payment_status !== 'paid' && session.payment_status !== 'no_payment_required') {
-      console.log(`[Zendora Digital Webhook] Session ${session.id} has payment_status=${session.payment_status}; awaiting async settlement.`)
+      console.log(`[Zenvora Digital Webhook] Session ${session.id} has payment_status=${session.payment_status}; awaiting async settlement.`)
       res.status(200).json({ received: true, pendingAsync: true })
       return
     }
@@ -333,7 +333,7 @@ export async function webhookHandler(req: Request, res: Response): Promise<void>
         })
         resolvedSessionId = sessions.data[0]?.id
       } catch (err: any) {
-        console.warn(`[Zendora Digital Webhook] Could not resolve session for failed PI ${paymentIntent.id}: ${err.message}`)
+        console.warn(`[Zenvora Digital Webhook] Could not resolve session for failed PI ${paymentIntent.id}: ${err.message}`)
       }
 
       const partnerCode = metadata.rid || 'PX'

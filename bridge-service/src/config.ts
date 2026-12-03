@@ -5,7 +5,7 @@ dotenv.config()
 const nodeEnv = process.env.NODE_ENV || 'development'
 const isProd = nodeEnv === 'production'
 const gatewayBridgeSecret = (
-  process.env.GATEWAY_BRIDGE_SECRET || (isProd ? '' : 'zendora-digital-dev-bridge-secret')
+  process.env.GATEWAY_BRIDGE_SECRET || (isProd ? '' : 'zenvora-digital-dev-bridge-secret')
 ).trim()
 
 export const config = {
@@ -13,7 +13,7 @@ export const config = {
   isProd,
   port: parseInt(process.env.PORT || '4002', 10),
   bridgeProfile: (process.env.BRIDGE_PROFILE || 'zenvora').trim(),
-  brandName: 'Zendora Digital',
+  brandName: 'Zenvora Digital',
   storefrontUrl: (process.env.STOREFRONT_URL || 'https://zenvoradigital.shop').replace(/\/+$/, ''),
   bridgeBaseUrl: (process.env.BRIDGE_BASE_URL || 'https://zenvoradigital.shop').replace(/\/+$/, ''),
   stripeSecretKey: (process.env.STRIPE_SECRET_KEY || '').trim(),

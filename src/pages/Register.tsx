@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
-import logo from "@/assets/pgx-logo.jpg";
+import logo from "@/assets/zenvora-logo.jpg";
 
 const STEPS = ["Business Info", "Dealer Details"];
 
@@ -113,7 +113,7 @@ const Register = () => {
           <div className="mb-6">
             <img
               src={logo}
-              alt="Zendora Digital"
+              alt="Zenvora Digital"
               className="w-56 h-56 lg:w-72 lg:h-72 object-contain mx-auto drop-shadow-[0_0_40px_rgba(139,92,246,0.3)]"
             />
           </div>
