@@ -46,6 +46,6 @@ COPY --from=build /app/bridge-service/dist ./dist
 COPY start.sh /start.sh
 RUN chmod +x /start.sh
 
-EXPOSE 80 4002
+EXPOSE 80
 
 CMD ["/bin/sh", "/start.sh"]

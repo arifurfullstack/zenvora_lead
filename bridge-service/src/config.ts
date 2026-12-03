@@ -11,7 +11,7 @@ const gatewayBridgeSecret = (
 export const config = {
   env: nodeEnv,
   isProd,
-  port: parseInt(process.env.PORT || '4002', 10),
+  port: parseInt(process.env.BRIDGE_PORT || process.env.PORT || '4002', 10),
   bridgeProfile: (process.env.BRIDGE_PROFILE || 'zenvora').trim(),
   brandName: 'Zenvora Digital',
   storefrontUrl: (process.env.STOREFRONT_URL || 'https://zenvoradigital.shop').replace(/\/+$/, ''),
