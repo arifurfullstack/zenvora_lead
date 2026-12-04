@@ -11,13 +11,13 @@ function resolveStripeKeyForMode(mode?: 'test' | 'live'): string {
   if (mode === 'test') {
     if (config.stripeTestSecretKey) return config.stripeTestSecretKey
     if (defaultKey && !isDefaultLive) return defaultKey
-    throw new Error('Test/sandbox mode requested on Bridge 2, but STRIPE_TEST_SECRET_KEY is not configured.')
+    throw new Error('Test/sandbox mode requested on Bridge 7 (Zenvora Digital), but STRIPE_TEST_SECRET_KEY is not configured.')
   }
 
   if (mode === 'live') {
     if (config.stripeLiveSecretKey) return config.stripeLiveSecretKey
     if (defaultKey && !isDefaultTest) return defaultKey
-    throw new Error('Live mode requested on Bridge 2, but STRIPE_LIVE_SECRET_KEY (or live STRIPE_SECRET_KEY) is not configured.')
+    throw new Error('Live mode requested on Bridge 7 (Zenvora Digital), but STRIPE_LIVE_SECRET_KEY (or live STRIPE_SECRET_KEY) is not configured.')
   }
 
   return config.stripeLiveSecretKey || defaultKey || config.stripeTestSecretKey

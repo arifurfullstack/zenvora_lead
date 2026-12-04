@@ -13,31 +13,45 @@ const app = express()
 
 app.use(cors())
 
-// Health check endpoint
+// Health check endpoint (both root and /api/gateway-bridge/* for Nginx proxy)
+const healthPayload = () => ({
+  status: 'online',
+  service: 'zenvora-digital-bridge-service',
+  bridgeProfile: config.bridgeProfile,
+  brandName: config.brandName,
+  port: config.port,
+  timestamp: new Date().toISOString(),
+})
+
 app.get('/health', (_req, res) => {
-  res.status(200).json({
-    status: 'online',
-    service: 'pgx-leads-bridge-service',
-    bridgeProfile: config.bridgeProfile,
-    brandName: config.brandName,
-    port: config.port,
-    timestamp: new Date().toISOString(),
-  })
+  res.status(200).json(healthPayload())
+})
+
+app.get('/api/gateway-bridge/health', (_req, res) => {
+  res.status(200).json(healthPayload())
+})
+
+const infoPayload = () => ({
+  service: 'Zenvora Digital Bridge Microservice',
+  status: 'running',
+  bridgeProfile: config.bridgeProfile,
+  endpoints: [
+    'POST /api/gateway-bridge/initiate',
+    'GET /api/gateway-bridge/session-status/:sessionId',
+    'GET /api/gateway-bridge/pay?s=...',
+    'GET /api/gateway-bridge/return',
+    'POST /api/gateway-bridge/webhook',
+    'GET /api/gateway-bridge/health',
+    'GET /health',
+  ],
 })
 
 app.get('/', (_req, res) => {
-  res.status(200).json({
-    service: 'Zenvora Digital Bridge Microservice',
-    status: 'running',
-    bridgeProfile: config.bridgeProfile,
-    endpoints: [
-      'POST /api/gateway-bridge/initiate',
-      'GET /api/gateway-bridge/pay?s=...',
-      'GET /api/gateway-bridge/return',
-      'POST /api/gateway-bridge/webhook',
-      'GET /health',
-    ],
-  })
+  res.status(200).json(infoPayload())
+})
+
+app.get('/api/gateway-bridge', (_req, res) => {
+  res.status(200).json(infoPayload())
 })
 
 // Webhook endpoint requires raw body for Stripe signature validation
