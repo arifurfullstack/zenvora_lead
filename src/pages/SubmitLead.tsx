@@ -143,7 +143,8 @@ const SubmitLead = () => {
     setSubmitting(true);
     setError("");
 
-    const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
+    const supabaseUrl = String(import.meta.env.VITE_SUPABASE_URL || "").replace(/\/+$/, "");
+    const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
     const payload = {
       first_name: form.first_name.trim(),
       last_name: form.last_name.trim(),
@@ -175,15 +176,23 @@ const SubmitLead = () => {
           formData.append(`file_${i}`, file);
         });
         res = await fetch(
-          `https://${projectId}.supabase.co/functions/v1/submit-lead`,
-          { method: "POST", body: formData }
+          `${supabaseUrl}/functions/v1/submit-lead`,
+          {
+            method: "POST",
+            headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` },
+            body: formData,
+          }
         );
       } else {
         res = await fetch(
-          `https://${projectId}.supabase.co/functions/v1/submit-lead`,
+          `${supabaseUrl}/functions/v1/submit-lead`,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              apikey: anonKey,
+              Authorization: `Bearer ${anonKey}`,
+            },
             body: JSON.stringify(payload),
           }
         );

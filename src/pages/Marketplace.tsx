@@ -437,12 +437,12 @@ const Marketplace = () => {
     if (!confirmLeads || confirmLeads.length === 0) return;
     setPurchasing(true);
 
-    const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
+    const supabaseUrl = String(import.meta.env.VITE_SUPABASE_URL || "").replace(/\/+$/, "");
     const { data: { session } } = await supabase.auth.getSession();
 
     try {
       const res = await fetch(
-        `https://${projectId}.supabase.co/functions/v1/purchase-lead`,
+        `${supabaseUrl}/functions/v1/purchase-lead`,
         {
           method: "POST",
           headers: {

@@ -80,10 +80,11 @@ const ApplyNow = () => {
     if (!incoming) return;
     setForm((prev) => ({ ...prev, phone: formatPhone(incoming) }));
 
-    const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
+    const supabaseUrl = String(import.meta.env.VITE_SUPABASE_URL || "").replace(/\/+$/, "");
+    const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
     fetch(
-      `https://${projectId}.supabase.co/functions/v1/update-lead-by-phone?phone=${encodeURIComponent(incoming)}`,
-      { method: "GET" }
+      `${supabaseUrl}/functions/v1/update-lead-by-phone?phone=${encodeURIComponent(incoming)}`,
+      { method: "GET", headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` } }
     )
       .then((r) => r.json())
       .then((data) => setLookupMatch({ matched: !!data.matched, reference: data.reference_code }))
@@ -134,7 +135,8 @@ const ApplyNow = () => {
     setError("");
     setMatchInfo(null);
 
-    const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID;
+    const supabaseUrl = String(import.meta.env.VITE_SUPABASE_URL || "").replace(/\/+$/, "");
+    const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
     const payload = {
       phone: form.phone.trim(),
       vehicle_preference: form.vehicle_preference.trim(),
@@ -152,8 +154,12 @@ const ApplyNow = () => {
       });
 
       const res = await fetch(
-        `https://${projectId}.supabase.co/functions/v1/update-lead-by-phone`,
-        { method: "POST", body: formData }
+        `${supabaseUrl}/functions/v1/update-lead-by-phone`,
+        {
+          method: "POST",
+          headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` },
+          body: formData,
+        }
       );
       const data = await res.json();
 
